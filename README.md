@@ -146,8 +146,9 @@ directory.
 
 ## HyDE Gallery
 
-The theme is being prepared for submission to the
-[official HyDE Gallery](https://github.com/HyDE-Project/hyde-gallery).
+Vesper has been submitted to the
+[official HyDE Gallery](https://hydeproject.pages.dev/en/theming/gallery/) in
+[HyDE-Project/hyde-gallery#116](https://github.com/HyDE-Project/hyde-gallery/pull/116).
 
 ## Credits
 

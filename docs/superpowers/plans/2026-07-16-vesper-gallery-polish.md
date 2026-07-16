@@ -34,7 +34,7 @@
 - Consumes: existing `fail`, `pass`, and theme-path helpers in `validate-theme.sh`.
 - Produces: validator-enforced `4 / 10 / 2` geometry.
 
-- [ ] **Step 1: Add failing geometry assertions**
+- [x] **Step 1: Add failing geometry assertions**
 
 Add a helper to `scripts/validate-theme.sh`:
 
@@ -59,7 +59,7 @@ assert_hypr_value "rounding" "2"
 pass "One Dark window geometry"
 ```
 
-- [ ] **Step 2: Run validation and confirm the expected failure**
+- [x] **Step 2: Run validation and confirm the expected failure**
 
 Run:
 
@@ -69,7 +69,7 @@ bash scripts/validate-theme.sh
 
 Expected: non-zero exit with `FAIL: hypr.theme must set gaps_in = 4`.
 
-- [ ] **Step 3: Apply the geometry**
+- [x] **Step 3: Apply the geometry**
 
 Change only these values in `hypr.theme`:
 
@@ -81,7 +81,7 @@ rounding = 2
 
 Keep `border_size = 2` and every unrelated line unchanged.
 
-- [ ] **Step 4: Verify and commit**
+- [x] **Step 4: Verify and commit**
 
 Run:
 
@@ -113,7 +113,7 @@ git commit -m "style: tighten Vesper window geometry"
 - Consumes: public repository URL and existing validation commands.
 - Produces: accurate public installation documentation and automated checks.
 
-- [ ] **Step 1: Add failing repository-presentation checks**
+- [x] **Step 1: Add failing repository-presentation checks**
 
 Add these required files and content checks to `validate-theme.sh`:
 
@@ -131,7 +131,7 @@ grep -Fq 'bash scripts/validate-theme.sh' "$repo_root/.github/workflows/validate
 pass "repository documentation and CI contract"
 ```
 
-- [ ] **Step 2: Run validation and confirm the expected failure**
+- [x] **Step 2: Run validation and confirm the expected failure**
 
 Run:
 
@@ -141,7 +141,7 @@ bash scripts/validate-theme.sh
 
 Expected: non-zero exit with `FAIL: missing GitHub validation workflow`.
 
-- [ ] **Step 3: Rewrite README.md**
+- [x] **Step 3: Rewrite README.md**
 
 Use the `create-readme` skill. The final README must contain:
 
@@ -174,7 +174,7 @@ rounding = 2
 11. attribution and GPL-3.0 explanation;
 12. a Gallery section that initially says submission is being prepared.
 
-- [ ] **Step 4: Add GitHub Actions**
+- [x] **Step 4: Add GitHub Actions**
 
 Create `.github/workflows/validate.yml`:
 
@@ -193,7 +193,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Install validation tools
         run: sudo apt-get update && sudo apt-get install -y imagemagick shellcheck
       - name: Check shell scripts
@@ -206,7 +206,7 @@ jobs:
         run: bash scripts/simulate-install.sh
 ```
 
-- [ ] **Step 5: Verify and commit**
+- [x] **Step 5: Verify and commit**
 
 Run:
 
@@ -238,7 +238,7 @@ git commit -m "docs: prepare Vesper for public installation"
 - Consumes: clean validated `main` branch.
 - Produces: public `KitsuneKode/vesper-hyde-theme` repository.
 
-- [ ] **Step 1: Recheck remote availability**
+- [x] **Step 1: Recheck remote availability**
 
 Run:
 
@@ -249,7 +249,7 @@ gh repo view KitsuneKode/vesper-hyde-theme --json nameWithOwner,url,visibility
 Expected before creation: repository not found. If it exists, stop and verify it
 is the intended empty or matching repository.
 
-- [ ] **Step 2: Verify publication gate**
+- [x] **Step 2: Verify publication gate**
 
 Run:
 
@@ -261,7 +261,7 @@ test "$(git branch --show-current)" = "main"
 
 Expected: all commands exit zero.
 
-- [ ] **Step 3: Create and push the public repository**
+- [x] **Step 3: Create and push the public repository**
 
 Run:
 
@@ -274,7 +274,7 @@ gh repo create KitsuneKode/vesper-hyde-theme \
     --description "A near-black Vesper theme for HyDE with mint, peach, and coral accents."
 ```
 
-- [ ] **Step 4: Verify publication**
+- [x] **Step 4: Verify publication**
 
 Run:
 
@@ -306,7 +306,7 @@ default branch: main
 - Consumes: public theme repository and `preview.jpg`.
 - Produces: upstream Gallery pull request targeting `master`.
 
-- [ ] **Step 1: Recheck for conflicts**
+- [x] **Step 1: Recheck for conflicts**
 
 Run:
 
@@ -318,7 +318,7 @@ gh api -H 'Accept: application/vnd.github.raw+json' \
 
 Expected: exit 1 with no output. Any matching entry is a stop condition.
 
-- [ ] **Step 2: Create or reuse the Gallery fork**
+- [x] **Step 2: Create or reuse the Gallery fork**
 
 Run:
 
@@ -328,7 +328,7 @@ gh repo fork HyDE-Project/hyde-gallery --clone=false
 
 If the fork already exists, continue without changing its default branch.
 
-- [ ] **Step 3: Clone and branch in a temporary directory**
+- [x] **Step 3: Clone and branch in a temporary directory**
 
 Run:
 
@@ -340,7 +340,7 @@ git -C "$gallery_dir" fetch upstream master
 git -C "$gallery_dir" switch -c add-vesper-theme upstream/master
 ```
 
-- [ ] **Step 4: Add preview and metadata**
+- [x] **Step 4: Add preview and metadata**
 
 Copy `preview.jpg` to `$gallery_dir/Vesper/preview.jpg`.
 
@@ -357,7 +357,7 @@ jq '. + [{
 mv "$gallery_dir/hyde-themes.json.new" "$gallery_dir/hyde-themes.json"
 ```
 
-- [ ] **Step 5: Regenerate and inspect Gallery README**
+- [x] **Step 5: Regenerate and inspect Gallery README**
 
 Run:
 
@@ -379,7 +379,7 @@ hyde-themes.json
 If the generator changes other files, restore those unrelated files before
 continuing.
 
-- [ ] **Step 6: Commit, push, and open the pull request**
+- [x] **Step 6: Commit, push, and open the pull request**
 
 Run:
 
@@ -395,7 +395,7 @@ gh pr create \
     --body "Adds Vesper, a near-black HyDE theme inspired by the Omarchy Vesper palette. It includes mint, peach, and coral accents, complete GTK and Kvantum assets, Kitty and Ghostty themes, and ten validated 4K wallpapers."
 ```
 
-- [ ] **Step 7: Verify the pull request**
+- [x] **Step 7: Verify the pull request**
 
 Run:
 
@@ -425,7 +425,7 @@ Expected:
 - Consumes: the open Gallery PR URL.
 - Produces: final public repository state linked to its submission.
 
-- [ ] **Step 1: Replace temporary Gallery wording**
+- [x] **Step 1: Replace temporary Gallery wording**
 
 Update the README Gallery section to link:
 
@@ -433,7 +433,7 @@ Update the README Gallery section to link:
   `https://hydeproject.pages.dev/en/theming/gallery/`;
 - the exact open pull-request URL returned by Task 4.
 
-- [ ] **Step 2: Run complete local verification**
+- [x] **Step 2: Run complete local verification**
 
 Run:
 
@@ -454,7 +454,7 @@ Vesper/wall.hyprlock.png is a link
 Vesper-Gtk/index.theme exists
 ```
 
-- [ ] **Step 3: Commit and push the final README**
+- [x] **Step 3: Commit and push the final README**
 
 Run:
 
@@ -464,7 +464,7 @@ git commit -m "docs: link HyDE Gallery submission"
 git push origin main
 ```
 
-- [ ] **Step 4: Verify public and local final state**
+- [x] **Step 4: Verify public and local final state**
 
 Run:
 
