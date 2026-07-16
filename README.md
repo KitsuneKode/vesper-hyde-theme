@@ -1,27 +1,47 @@
 # Vesper for HyDE
 
-An installable HyDE port of the Omarchy Vesper theme: near-black surfaces,
-soft white text, mint focus states, peach highlights, coral urgency, square
-corners, and a curated set of ten 4K wallpapers.
+A near-black [HyDE](https://github.com/HyDE-Project/HyDE) theme inspired by
+[Omarchy Vesper](https://github.com/Zheonatan/omarchy-vesper-theme), with mint
+focus states, peach highlights, coral urgency, compact window spacing, and ten
+curated 4K wallpapers.
+
+[![Validate theme](https://github.com/KitsuneKode/vesper-hyde-theme/actions/workflows/validate.yml/badge.svg)](https://github.com/KitsuneKode/vesper-hyde-theme/actions/workflows/validate.yml)
 
 ![Vesper wallpaper collection](preview.jpg)
 
-## Included
+## Install
 
-- Hyprland window and group borders
-- Kitty terminal theme
-- Ghostty terminal theme
-- Rofi launcher colors
-- Waybar colors
-- Wallbash `theme.dcol`
-- Vesper-colored GTK2, GTK3, GTK4, Cinnamon, GNOME Shell, Metacity, and XFWM
-- Complete Kvantum theme
-- Separate desktop and Hyprlock wallpaper defaults
-- Ten numbered 3840×2160 wallpapers
-- Structural validation and a non-mutating installation simulation
+Import the public repository with HyDE's theme utility:
 
-The theme deliberately leaves your existing icon, cursor, font, animation, and
-Hyprlock layout choices alone.
+```bash
+hydectl theme import \
+  --name Vesper \
+  --url https://github.com/KitsuneKode/vesper-hyde-theme
+
+hydectl theme set Vesper
+```
+
+If your HyDE installation uses the newer `Hyde` command:
+
+```bash
+Hyde theme import Vesper https://github.com/KitsuneKode/vesper-hyde-theme
+Hyde theme set Vesper
+```
+
+> [!NOTE]
+> Vesper supplies theme colors, GTK and Kvantum assets, terminal integrations,
+> and wallpapers. It deliberately keeps your current icons, cursor, fonts,
+> animations, Hyprlock layout, and SDDM configuration.
+
+## Theme Highlights
+
+- Near-black surfaces with soft-white text
+- Mint active states, peach secondary accents, and coral urgency
+- Compact One Dark-style Hyprland spacing
+- Matching Kitty and Ghostty 16-color palettes
+- Coordinated Rofi, Waybar, Wallbash, GTK, and Kvantum styling
+- Ten numbered 3840×2160 wallpapers, including the original Omarchy wallpaper
+  and nine original Vesper-inspired scenes
 
 ## Palette
 
@@ -36,43 +56,37 @@ Hyprlock layout choices alone.
 | Peach | `#FFC799` |
 | Coral | `#FF8080` |
 
-## Install
+## Window Geometry
 
-Clone or open this repository, then run:
+The window dimensions follow HyDE's One Dark theme for a tighter layout that
+uses more of the screen while retaining visible separation:
 
-```bash
-cd /home/kitsunekode/Projects/themes/vesper-hyde-theme
-bash scripts/validate-theme.sh
-hydectl theme import --name Vesper --url "$PWD"
+```ini
+border_size = 2
+gaps_in = 4
+gaps_out = 10
+rounding = 2
 ```
 
-If [`just`](https://github.com/casey/just) is installed:
+Vesper keeps its own border colors, group states, blur settings, and
+shadow-free visual direction.
 
-```bash
-just validate
-just install
-```
+## Included Integrations
 
-The installer follows HyDE's current fallback order:
+| Integration | Included |
+| --- | --- |
+| Hyprland window and group borders | Yes |
+| Kitty | Yes |
+| Ghostty | Yes |
+| Rofi | Yes |
+| Waybar | Yes |
+| Wallbash `theme.dcol` | Yes |
+| GTK2, GTK3, GTK4, Cinnamon, GNOME Shell, Metacity, and XFWM | Yes |
+| Kvantum | Yes |
+| 4K wallpapers | 10 |
 
-1. `Hyde theme import`
-2. `hydectl theme import`
-3. legacy `themepatcher.sh`
-
-After import, select `Vesper` from HyDE's theme selector.
-
-## Validate Without Installing
-
-These commands do not alter your active HyDE configuration:
-
-```bash
-bash scripts/validate-theme.sh
-bash scripts/simulate-install.sh
-```
-
-Validation checks required files, destination directives, wallpaper dimensions,
-portable symlinks, the complete Wallbash map, Kitty/Ghostty palette parity, and
-the mandatory GTK archive structure.
+The repository does not override application-specific themes, editor themes,
+icon packs, cursor themes, fonts, animation presets, or your Hyprlock layout.
 
 ## Wallpapers
 
@@ -89,7 +103,33 @@ The numeric prefixes keep the collection in a deliberate order:
 9. Twilight Ridge
 10. Vesper Signal
 
-Use your normal HyDE wallpaper selector to switch between them.
+Use HyDE's normal wallpaper selector to switch between them.
+
+## Local Development
+
+Clone the repository and run the complete checks:
+
+```bash
+git clone https://github.com/KitsuneKode/vesper-hyde-theme
+cd vesper-hyde-theme
+
+bash scripts/validate-theme.sh
+bash scripts/simulate-install.sh
+```
+
+If [`just`](https://github.com/casey/just) is installed:
+
+```bash
+just validate
+just simulate-install
+just install
+```
+
+Validation checks required files, HyDE destination directives, exact window
+geometry, wallpaper dimensions, portable symlinks, the complete Wallbash map,
+Kitty/Ghostty palette parity, shell syntax, and the GTK archive structure. The
+installation simulation uses an isolated temporary directory and does not
+alter your active HyDE configuration.
 
 ## Rebuild the GTK Archive
 
@@ -98,18 +138,22 @@ installed HyDE Wallbash GTK theme:
 
 ```bash
 WALLBASH_GTK_SOURCE="$HOME/.local/share/themes/Wallbash-Gtk" \
-    bash scripts/build-gtk-arc.sh
+  bash scripts/build-gtk-arc.sh
 ```
 
-The output is deterministic and must contain a single top-level
-`Vesper-Gtk/` directory.
+The output is deterministic and contains a single top-level `Vesper-Gtk/`
+directory.
 
-## Credits and License
+## HyDE Gallery
+
+The theme is being prepared for submission to the
+[official HyDE Gallery](https://github.com/HyDE-Project/hyde-gallery).
+
+## Credits
 
 See [ATTRIBUTION.md](ATTRIBUTION.md) for the Omarchy wallpaper, HyDE GTK,
 Kvantum, and generated-wallpaper credits.
 
-The repository is GPL-3.0 because `Vesper-Gtk` is derived from HyDE's
+This repository uses GPL-3.0 because `Vesper-Gtk` is derived from HyDE's
 GPL-3.0 `Wallbash-Gtk`. The original Omarchy wallpaper is separately credited
 and is not claimed to be relicensed.
-

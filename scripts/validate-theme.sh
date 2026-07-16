@@ -57,6 +57,18 @@ for command_name in bash file grep identify readlink realpath sed sort tar; do
     require_command "$command_name"
 done
 
+[[ -f "$repo_root/README.md" ]] || fail "missing README.md"
+[[ -f "$repo_root/.github/workflows/validate.yml" ]] ||
+    fail "missing GitHub validation workflow"
+
+grep -Fq 'https://github.com/KitsuneKode/vesper-hyde-theme' "$repo_root/README.md" ||
+    fail "README must include the public repository URL"
+grep -Fq 'gaps_in = 4' "$repo_root/README.md" ||
+    fail "README must document Vesper geometry"
+grep -Fq 'bash scripts/validate-theme.sh' "$repo_root/.github/workflows/validate.yml" ||
+    fail "workflow must run theme validation"
+pass "repository documentation and CI contract"
+
 [[ -d "$theme_root" ]] || fail "missing theme directory"
 
 required_files=(
