@@ -1,0 +1,32 @@
+$HOME/.config/kitty/theme.conf|killall -SIGUSR1 kitty
+
+background #101010
+foreground #D4D4D4
+cursor #FFFFFF
+cursor_text_color #101010
+selection_background #232323
+selection_foreground #D4D4D4
+
+color0  #1C1C1C
+color1  #FF8080
+color2  #99FFE4
+color3  #FFC799
+color4  #A0A0A0
+color5  #FFCFA8
+color6  #99FFE4
+color7  #CFCFCF
+
+color8  #505050
+color9  #FF9A9A
+color10 #B8FFF0
+color11 #FFCFA8
+color12 #D0D0D0
+color13 #FFB0B0
+color14 #B8FFF0
+color15 #FFFFFF
+
+active_tab_foreground #101010
+active_tab_background #99FFE4
+inactive_tab_foreground #A0A0A0
+inactive_tab_background #161616
+

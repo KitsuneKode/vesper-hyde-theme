@@ -1,0 +1,36 @@
+$HOME/.config/hypr/themes/theme.conf|> $HOME/.config/hypr/themes/colors.conf
+
+$GTK_THEME = Vesper-Gtk
+$COLOR_SCHEME = prefer-dark
+
+general {
+    border_size = 2
+    gaps_in = 5
+    gaps_out = 20
+    resize_on_border = true
+    col.active_border = rgba(3e3e3eff)
+    col.inactive_border = rgba(161616ff)
+}
+
+group {
+    col.border_active = rgba(99ffe4ff)
+    col.border_inactive = rgba(343434cc)
+    col.border_locked_active = rgba(ffc799ff)
+    col.border_locked_inactive = rgba(161616cc)
+}
+
+decoration {
+    rounding = 0
+    shadow:enabled = false
+
+    blur {
+        enabled = true
+        size = 6
+        passes = 3
+        ignore_opacity = true
+        xray = false
+    }
+}
+
+layerrule = blur,waybar
+

@@ -1,0 +1,12 @@
+$HOME/.config/rofi/theme.rasi
+* {
+    main-bg: #101010;
+    main-fg: #d4d4d4;
+    main-br: #343434;
+    main-ex: #99ffe4;
+    select-bg: #ffc799;
+    select-fg: #101010;
+    separatorcolor: transparent;
+    border-color: #343434;
+}
+

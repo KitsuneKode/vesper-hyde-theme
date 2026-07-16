@@ -1,0 +1,20 @@
+$HOME/.config/waybar/theme.css|${scrDir}/wbarconfgen.sh
+@define-color bar-bg rgba(16, 16, 16, 0.94);
+
+@define-color main-bg #101010;
+@define-color main-fg #d4d4d4;
+
+@define-color wb-act-bg #99ffe4;
+@define-color wb-act-fg #101010;
+
+@define-color wb-hvr-bg #ffc799;
+@define-color wb-hvr-fg #101010;
+
+@define-color urgent-bg #ff8080;
+@define-color urgent-fg #101010;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    letter-spacing: 0.2px;
+}
+
