@@ -69,24 +69,32 @@ for relative_path in "${required_files[@]}"; do
 done
 pass "required theme files"
 
+# These are intentionally literal HyDE destination directives.
+# shellcheck disable=SC2016
 assert_first_line \
     "$theme_root/hypr.theme" \
     '$HOME/.config/hypr/themes/theme.conf|> $HOME/.config/hypr/themes/colors.conf'
+# shellcheck disable=SC2016
 assert_first_line \
     "$theme_root/kitty.theme" \
     '$HOME/.config/kitty/theme.conf|killall -SIGUSR1 kitty'
+# shellcheck disable=SC2016
 assert_first_line \
     "$theme_root/ghostty.theme" \
     '$HOME/.config/ghostty/themes/hyde-active'
+# shellcheck disable=SC2016
 assert_first_line \
     "$theme_root/rofi.theme" \
     '$HOME/.config/rofi/theme.rasi'
+# shellcheck disable=SC2016
 assert_first_line \
     "$theme_root/waybar.theme" \
     '$HOME/.config/waybar/theme.css|${scrDir}/wbarconfgen.sh'
+# shellcheck disable=SC2016
 assert_first_line \
     "$theme_root/kvantum/kvantum.theme" \
     '$HOME/.config/Kvantum/wallbash/wallbash.svg'
+# shellcheck disable=SC2016
 assert_first_line \
     "$theme_root/kvantum/kvconfig.theme" \
     '$HOME/.config/Kvantum/wallbash/wallbash.kvconfig'

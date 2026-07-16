@@ -39,7 +39,7 @@
 - Produces: `just validate`, `just simulate-install`, and `just list-wallpapers`.
 - Consumes: no earlier task.
 
-- [ ] **Step 1: Create the initial validator**
+- [x] **Step 1: Create the initial validator**
 
 Implement `scripts/validate-theme.sh` as a strict Bash script with:
 
@@ -87,7 +87,7 @@ The script must check, in order:
    top-level directory;
 10. repository scripts pass `bash -n`.
 
-- [ ] **Step 2: Create the temporary installation simulator**
+- [x] **Step 2: Create the temporary installation simulator**
 
 Implement `scripts/simulate-install.sh` to create a temporary HOME, copy the
 theme payload into `$HOME/.config/hyde/themes/Vesper`, extract the GTK archive
@@ -102,7 +102,7 @@ test -f "$temp_home/.local/share/themes/Vesper-Gtk/index.theme"
 
 Use `trap 'rm -rf "$temp_root"' EXIT` so the command leaves no files behind.
 
-- [ ] **Step 3: Create the Just recipes**
+- [x] **Step 3: Create the Just recipes**
 
 The `justfile` must define:
 
@@ -136,7 +136,7 @@ install: validate
     fi
 ```
 
-- [ ] **Step 4: Run the validator and confirm the expected failure**
+- [x] **Step 4: Run the validator and confirm the expected failure**
 
 Run:
 
@@ -162,7 +162,7 @@ Expected: non-zero exit with `FAIL: missing theme directory`.
 - Consumes: validation rules from Task 1.
 - Produces: the color adapters used by all desktop surfaces.
 
-- [ ] **Step 1: Add the Hyprland adapter**
+- [x] **Step 1: Add the Hyprland adapter**
 
 Use `$GTK_THEME = Vesper-Gtk` and `$COLOR_SCHEME = prefer-dark`. Omit icon,
 cursor, and font variables so the installed HyDE defaults remain in force.
@@ -200,7 +200,7 @@ decoration {
 layerrule = blur,waybar
 ```
 
-- [ ] **Step 2: Add matching Kitty and Ghostty adapters**
+- [x] **Step 2: Add matching Kitty and Ghostty adapters**
 
 Use the exact Omarchy palette:
 
@@ -213,7 +213,7 @@ Kitty uses `color0` through `color15`; Ghostty uses `palette = 0=` through
 `palette = 15=`. Both use background `#101010`, foreground `#D4D4D4`,
 selection background `#232323`, and white cursor.
 
-- [ ] **Step 3: Add Rofi and Waybar adapters**
+- [x] **Step 3: Add Rofi and Waybar adapters**
 
 Rofi variables:
 
@@ -242,7 +242,7 @@ Waybar variables:
 @define-color urgent-fg #101010;
 ```
 
-- [ ] **Step 4: Add the complete Wallbash map**
+- [x] **Step 4: Add the complete Wallbash map**
 
 Create all 89 `dcol_*` assignments: `dcol_mode`, four `dcol_pry*`, four
 `dcol_txt*`, thirty-six `dcol_*xa*`, and matching RGBA values. Use:
@@ -254,7 +254,7 @@ Create all 89 `dcol_*` assignments: `dcol_mode`, four `dcol_pry*`, four
 
 Every RGBA value must use the HyDE opacity placeholder `\1`.
 
-- [ ] **Step 5: Run the validator**
+- [x] **Step 5: Run the validator**
 
 Run:
 
@@ -282,7 +282,7 @@ or wallpapers.
 - Consumes: palette and `$GTK_THEME` from Task 2.
 - Produces: importer-mandatory GTK archive and Qt/GTK surface colors.
 
-- [ ] **Step 1: Create the reproducible GTK builder**
+- [x] **Step 1: Create the reproducible GTK builder**
 
 `scripts/build-gtk-arc.sh` must:
 
@@ -312,7 +312,7 @@ or wallpapers.
 5. copy GTK4 CSS into the Configs theme directory;
 6. create `Source/arcs/Gtk_Vesper-Gtk.tar.gz` with top-level `Vesper-Gtk`.
 
-- [ ] **Step 2: Build Kvantum from the local square-corner reference**
+- [x] **Step 2: Build Kvantum from the local square-corner reference**
 
 Use `/home/kitsunekode/.config/hyde/themes/Graphite Mono/kvantum` as the
 structural source. Keep its complete component definitions and replace its
@@ -333,7 +333,7 @@ highlight text = #101010
 
 The two files retain their required destination directive as line one.
 
-- [ ] **Step 3: Build and inspect the GTK archive**
+- [x] **Step 3: Build and inspect the GTK archive**
 
 Run:
 
@@ -344,7 +344,7 @@ tar -tzf Source/arcs/Gtk_Vesper-Gtk.tar.gz | sed -n '1,20p'
 
 Expected: every listed path begins with `Vesper-Gtk/`.
 
-- [ ] **Step 4: Record third-party sources**
+- [x] **Step 4: Record third-party sources**
 
 `ATTRIBUTION.md` must identify:
 
@@ -354,7 +354,7 @@ Expected: every listed path begins with `Vesper-Gtk/`.
 - Graphite Mono as the local Kvantum structural reference;
 - all generated wallpaper assets as newly created for this theme.
 
-- [ ] **Step 5: Run validation**
+- [x] **Step 5: Run validation**
 
 Run:
 
@@ -371,15 +371,15 @@ wallpapers or links.
 
 **Files:**
 - Create: `Configs/.config/hyde/themes/Vesper/wallpapers/01-omarchy-original.jpg`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/02-mint-platform.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/03-peach-rooftop.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/04-rain-coral-street.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/05-mint-megacity.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/06-coral-night-market.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/07-luminous-planes.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/08-vesper-orbits.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/09-twilight-ridge.png`
-- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/10-vesper-signal.png`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/02-mint-platform.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/03-peach-rooftop.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/04-rain-coral-street.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/05-mint-megacity.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/06-coral-night-market.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/07-luminous-planes.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/08-vesper-orbits.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/09-twilight-ridge.jpg`
+- Create: `Configs/.config/hyde/themes/Vesper/wallpapers/10-vesper-signal.jpg`
 - Create: `Configs/.config/hyde/themes/Vesper/wall.set`
 - Create: `Configs/.config/hyde/themes/Vesper/wall.hyprlock.png`
 
@@ -387,7 +387,7 @@ wallpapers or links.
 - Consumes: canonical palette and attribution rules.
 - Produces: exactly ten ordered wallpapers and portable default links.
 
-- [ ] **Step 1: Add the upstream original**
+- [x] **Step 1: Add the upstream original**
 
 Download the exact upstream file from:
 
@@ -398,7 +398,7 @@ https://raw.githubusercontent.com/Zheonatan/omarchy-vesper-theme/main/background
 Save it unchanged as `01-omarchy-original.jpg` and record its SHA-256 digest in
 `ATTRIBUTION.md`.
 
-- [ ] **Step 2: Generate the nine original wallpapers**
+- [x] **Step 2: Generate the nine original wallpapers**
 
 Use the image generation skill with a shared art direction:
 
@@ -413,22 +413,22 @@ Apply the individual subjects encoded by the filenames: anime platform, anime
 rooftop, anime rain street, megacity, night market, luminous planes, abstract
 orbits, twilight ridge, and geometric signal.
 
-- [ ] **Step 3: Normalize images**
+- [x] **Step 3: Normalize images**
 
 Use ImageMagick to auto-orient, crop to 16:9, resize to 3840×2160, remove
 metadata, and write optimized output. Do not upscale the upstream original if
 it already exceeds the minimum; preserve its pixels unchanged.
 
-- [ ] **Step 4: Create portable links**
+- [x] **Step 4: Create portable links**
 
 Create:
 
 ```bash
-ln -s wallpapers/02-mint-platform.png Configs/.config/hyde/themes/Vesper/wall.set
-ln -s wallpapers/08-vesper-orbits.png Configs/.config/hyde/themes/Vesper/wall.hyprlock.png
+ln -s wallpapers/02-mint-platform.jpg Configs/.config/hyde/themes/Vesper/wall.set
+ln -s wallpapers/08-vesper-orbits.jpg Configs/.config/hyde/themes/Vesper/wall.hyprlock.png
 ```
 
-- [ ] **Step 5: Validate wallpapers**
+- [x] **Step 5: Validate wallpapers**
 
 Run:
 
@@ -454,7 +454,7 @@ pass.
 - Consumes: all built package files.
 - Produces: install instructions and final evidence.
 
-- [ ] **Step 1: Write installation documentation**
+- [x] **Step 1: Write installation documentation**
 
 README sections:
 
@@ -480,14 +480,14 @@ hydectl theme import --name Vesper --url "$PWD"
 8. update/reinstall instructions;
 9. attribution and license note for the upstream wallpaper.
 
-- [ ] **Step 2: Add licensing**
+- [x] **Step 2: Add licensing**
 
 Use GPL-3.0 for the distributable repository because `Vesper-Gtk` is a
 recolored derivative of HyDE's GPL-3.0 `Wallbash-Gtk` theme. State clearly that
 the upstream Omarchy wallpaper remains credited to its source and is not
 claimed to be relicensed by this repository.
 
-- [ ] **Step 3: Run static verification**
+- [x] **Step 3: Run static verification**
 
 Run:
 
@@ -500,7 +500,7 @@ just simulate-install
 
 Expected: all commands exit zero.
 
-- [ ] **Step 4: Verify the installed importer contract without mutating the active theme**
+- [x] **Step 4: Verify the installed importer contract without mutating the active theme**
 
 Run the local structural importer logic against a temporary HOME or use the
 simulator if `hydectl` cannot be isolated. Confirm:
@@ -513,7 +513,7 @@ wall.set resolves to an included wallpaper
 wall.hyprlock.png resolves to an included wallpaper
 ```
 
-- [ ] **Step 5: Inspect final package size and tree**
+- [x] **Step 5: Inspect final package size and tree**
 
 Run:
 
@@ -525,7 +525,7 @@ find Configs Source scripts -maxdepth 6 -print | sort
 Expected: no cache directories, temporary files, untracked build directories,
 or broken links.
 
-- [ ] **Step 6: Commit and check repository state**
+- [x] **Step 6: Commit and check repository state**
 
 Run:
 

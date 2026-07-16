@@ -29,8 +29,8 @@ lock_wall="$(readlink "$temp_home/.config/hyde/themes/Vesper/wall.hyprlock.png")
 
 test -f "$temp_home/.config/hyde/themes/Vesper/$desktop_wall"
 test -f "$temp_home/.config/hyde/themes/Vesper/$lock_wall"
+# shellcheck disable=SC2016
 grep -Eq '^[[:space:]]*\$GTK_THEME[[:space:]]*=[[:space:]]*Vesper-Gtk[[:space:]]*$' \
     "$temp_home/.config/hyde/themes/Vesper/hypr.theme"
 
 printf 'PASS: temporary installation simulation\n'
-
