@@ -335,6 +335,14 @@ configure:
 
 These can be added later without changing the core HyDE theme contract.
 
+## Licensing
+
+The distributable repository will use GPL-3.0 because `Vesper-Gtk` is a
+recolored derivative of HyDE's GPL-3.0 `Wallbash-Gtk` theme. Original
+configuration and scripts are contributed under the same repository license to
+keep redistribution simple. The upstream Omarchy wallpaper remains separately
+credited and is not claimed to be relicensed by this repository.
+
 ## Completion Criteria
 
 The work is complete when:

@@ -482,9 +482,10 @@ hydectl theme import --name Vesper --url "$PWD"
 
 - [ ] **Step 2: Add licensing**
 
-Use the MIT license for original configuration, scripts, and generated assets.
-State clearly that the upstream Omarchy wallpaper remains credited to its
-source and is not relicensed by this repository.
+Use GPL-3.0 for the distributable repository because `Vesper-Gtk` is a
+recolored derivative of HyDE's GPL-3.0 `Wallbash-Gtk` theme. State clearly that
+the upstream Omarchy wallpaper remains credited to its source and is not
+claimed to be relicensed by this repository.
 
 - [ ] **Step 3: Run static verification**
 
