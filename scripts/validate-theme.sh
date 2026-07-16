@@ -29,6 +29,15 @@ assert_first_line() {
         fail "incorrect destination directive in ${file#"$repo_root/"}"
 }
 
+assert_hypr_value() {
+    local key="$1"
+    local expected="$2"
+    local file="$theme_root/hypr.theme"
+
+    grep -Eq "^[[:space:]]*${key}[[:space:]]*=[[:space:]]*${expected}[[:space:]]*$" "$file" ||
+        fail "hypr.theme must set ${key} = ${expected}"
+}
+
 assert_relative_wall_link() {
     local link_path="$1"
     local link_name="${link_path##*/}"
@@ -99,6 +108,12 @@ assert_first_line \
     "$theme_root/kvantum/kvconfig.theme" \
     '$HOME/.config/Kvantum/wallbash/wallbash.kvconfig'
 pass "theme destination directives"
+
+assert_hypr_value "border_size" "2"
+assert_hypr_value "gaps_in" "4"
+assert_hypr_value "gaps_out" "10"
+assert_hypr_value "rounding" "2"
+pass "One Dark window geometry"
 
 mapfile -d '' wallpapers < <(
     find "$wallpaper_root" -maxdepth 1 -type f \

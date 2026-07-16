@@ -5,8 +5,8 @@ $COLOR_SCHEME = prefer-dark
 
 general {
     border_size = 2
-    gaps_in = 5
-    gaps_out = 20
+    gaps_in = 4
+    gaps_out = 10
     resize_on_border = true
     col.active_border = rgba(3e3e3eff)
     col.inactive_border = rgba(161616ff)
@@ -20,7 +20,7 @@ group {
 }
 
 decoration {
-    rounding = 0
+    rounding = 2
     shadow:enabled = false
 
     blur {
@@ -33,4 +33,3 @@ decoration {
 }
 
 layerrule = blur,waybar
-
